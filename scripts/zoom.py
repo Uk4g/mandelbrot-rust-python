@@ -2,6 +2,7 @@
 
 import math
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor
 
 import matplotlib.pyplot as plt
@@ -67,7 +68,15 @@ class ZoomViewer:
             return
         future, window, max_iter = self.pending
         self.pending = None
+        error = future.exception()
+        if error is not None:
+            traceback.print_exception(error)
+            self.ax.set_title("Computation failed. See the terminal for details.")
+            self.fig.canvas.draw_idle()
+            return
         rgba, elapsed = future.result()
+        if self.picture is not None:
+            self.remember_view()
         self.display(rgba, window, max_iter, elapsed)
 
     def on_key(self, event: KeyEvent):
@@ -112,7 +121,7 @@ class ZoomViewer:
     def on_select(self, press: MouseEvent, release: MouseEvent):
         """called by the RectangleSelector when mouse button is released"""
         # one computation at a time: ignore new rectangles until the image is shown
-        if self.pending is not None:
+        if self.pending is not None or self.picture is None:
             return
         if None in (press.xdata, press.ydata, release.xdata, release.ydata):
             return
@@ -139,8 +148,6 @@ class ZoomViewer:
         # deeper zoom needs more steps: 100 more for each zoom factor of 10
         zoom = (START_WINDOW[1] - START_WINDOW[0]) / width
         max_iter = round(START_MAX_ITER * (1 + math.log10(zoom)))
-        # remember current view, then show the new one
-        self.remember_view()
         self.request(window, max_iter)
 
 
