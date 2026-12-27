@@ -47,7 +47,7 @@ pytest
 - `cargo clippy` and `ruff check` should show no warnings.
 - All tests must pass.
 - If you change a computation, add tests in `tests/test_counts.py`. A new function that computes the whole image goes into `VERSIONS` there, so the tests compare it with the other versions.
-- If you change a script, run it yourself as well. The tests don't cover the scripts in `scripts/`.
+- If you change a script, run it yourself as well. The tests cover only a part of the scripts in `scripts/`, and they don't open a window.
 
 If you can't build the Rust module or run something, say so in the pull request, and say what you did test.
 
