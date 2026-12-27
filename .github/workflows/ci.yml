@@ -45,3 +45,32 @@ jobs:
           ruff check .
           maturin develop --release
           pytest -v
+
+  compatibility:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # NumPy wheels for PyPy 3.11 use the 7.3 ABI.
+        python-version: ["3.10", "3.11", "3.12", "3.13", "pypy3.11-v7.3.23"]
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the Rust version from rust-toolchain.toml
+        run: rustup toolchain install
+
+      - name: Build and test
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install --upgrade pip
+          pip install --prefer-binary --group dev .
+          pytest -v
