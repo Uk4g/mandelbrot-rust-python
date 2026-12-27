@@ -223,7 +223,7 @@ Run `python scripts/benchmark.py` for the first column and `python scripts/bench
 pytest
 ```
 
-The tests in `tests/` check the Rust functions against values computed by hand, check that all six versions of the image computation (four Rust functions, pure Python and NumPy) give the same counts, and test the smooth counts and the coloring.
+The tests in `tests/` check the Rust functions against values computed by hand, check that all six versions of the image computation (four Rust functions, pure Python and NumPy) give the same counts, and test the smooth counts and the coloring. They also check how `draw.py` handles invalid options, and the keys and failed computations in `zoom.py`.
 
 GitHub Actions runs on every pull request and every push to `main`, on a fresh Ubuntu machine: it checks formatting and lint (`cargo fmt`, `cargo clippy`, `ruff`), builds the module and runs the tests (see `.github/workflows/ci.yml`).
 
