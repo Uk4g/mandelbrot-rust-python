@@ -54,6 +54,8 @@ def test_failed_zoom(monkeypatch):
         previous = viewer.rgba
         monkeypatch.setattr(zoom, "compute_rgba", failed_image)
         select(viewer)
+        # keys are ignored while an image is computed
+        viewer.on_key(SimpleNamespace(key="b"))
         wait([viewer.pending[0]])
         viewer.check_result()
         assert "failed" in viewer.ax.get_title()
