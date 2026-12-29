@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/nimodb/mandelbrot-rust-python/actions/workflows/ci.yml"><img src="https://github.com/nimodb/mandelbrot-rust-python/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <img src="https://img.shields.io/badge/python-3.14-blue" alt="Python 3.14">
+  <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/rust-1.100-orange" alt="Rust 1.100">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
 </p>
@@ -45,7 +45,7 @@ Draws the Mandelbrot set. Rust computes how many steps each pixel needs to escap
 
 ## Quick start
 
-Tested on Ubuntu 26 with Python 3.14.4. The Rust version (1.100.1) is set in `rust-toolchain.toml`, and rustup installs it by itself.
+Requires Python 3.10 or newer. Tested on Ubuntu 26 with Python 3.14.4. The Rust version (1.100.1) is set in `rust-toolchain.toml`, and rustup installs it by itself.
 
 **1. Install the tools**
 
