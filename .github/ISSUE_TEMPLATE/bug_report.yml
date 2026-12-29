@@ -1,50 +1,36 @@
-name: Bug Report
-description: Report a bug or unexpected behavior
-title: "[Bug]: "
+name: Bug report
+description: Something doesn't work as expected
 labels: ["bug"]
 body:
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: The command that you ran
+      placeholder: python scripts/draw.py --smooth
+    validations:
+      required: true
   - type: textarea
-    id: what-happened
+    id: happened
     attributes:
       label: What happened?
-      description: Describe the bug and what you expected to happen instead.
-      placeholder: Tell us what you see!
+      description: If there is an error message, copy it here
     validations:
       required: true
   - type: textarea
-    id: steps
+    id: expected
     attributes:
-      label: Steps to reproduce
-      description: How can we reproduce this? Include the command or parameters you ran, if any.
+      label: What did you expect?
     validations:
       required: true
-  - type: input
-    id: version
-    attributes:
-      label: Version / commit
-      description: Which version or commit of the project are you using?
-  - type: input
-    id: python-version
-    attributes:
-      label: Python version
-      description: Output of python --version, if relevant.
-  - type: input
-    id: rust-version
-    attributes:
-      label: Rust version
-      description: Output of rustc --version, if relevant.
-  - type: dropdown
-    id: os
-    attributes:
-      label: Operating system
-      options:
-        - Linux
-        - macOS
-        - Windows
-        - Other
   - type: textarea
-    id: logs
+    id: versions
     attributes:
-      label: Relevant log output
-      description: Paste any relevant error messages or logs. This will be formatted as code.
-      render: shell
+      label: Versions
+      placeholder: |
+        Operating system:
+        Python:
+        Rust:
+        Commit:
+    validations:
+      required: true
