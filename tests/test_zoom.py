@@ -4,6 +4,7 @@ from concurrent.futures import wait
 from types import SimpleNamespace
 
 import matplotlib.pyplot as plt
+import pytest
 
 import zoom
 
@@ -98,3 +99,19 @@ def test_reset_and_back(monkeypatch):
     finally:
         viewer.executor.shutdown()
         plt.close(viewer.fig)
+
+
+def test_options_change_colors(monkeypatch):
+    """--cmap and --smooth reach the computation; a bad colormap is an error."""
+    window = (-0.8, -0.7, 0.05, 0.15)
+    monkeypatch.setattr(zoom, "N_COLS", 20)
+    monkeypatch.setattr(zoom, "N_ROWS", 20)
+    banded = zoom.compute_rgba(window, 50)[0]
+    monkeypatch.setattr(zoom, "CMAP", "viridis")
+    assert not (zoom.compute_rgba(window, 50)[0] == banded).all()
+    monkeypatch.setattr(zoom, "CMAP", "magma")
+    monkeypatch.setattr(zoom, "SMOOTH", True)
+    assert not (zoom.compute_rgba(window, 50)[0] == banded).all()
+    assert zoom.parse_args(["--cmap", "viridis", "--smooth"]).smooth
+    with pytest.raises(SystemExit):
+        zoom.parse_args(["--cmap", "nope"])

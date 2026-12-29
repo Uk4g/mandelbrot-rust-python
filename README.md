@@ -121,6 +121,12 @@ python scripts/draw.py --x-min -0.8 --x-max -0.7 --y-min 0.05 --y-max 0.15 --max
 python scripts/zoom.py
 ```
 
+It takes the same color options as `draw.py`: `--cmap` for any matplotlib colormap (default `magma`) and `--smooth` for colors without bands.
+
+```bash
+python scripts/zoom.py --cmap viridis --smooth
+```
+
 | Action | What happens |
 | :--- | :--- |
 | Drag with the left mouse button | Zooms into the rectangle. It grows to the shape of the image, so pixels stay square. |

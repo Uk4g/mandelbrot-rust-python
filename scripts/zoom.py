@@ -1,10 +1,12 @@
 """Shows the Mandelbrot set in a window"""
 
+import argparse
 import math
 import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor
 
+import matplotlib
 import matplotlib.pyplot as plt
 from matplotlib.backend_bases import KeyEvent, MouseEvent
 from matplotlib.widgets import RectangleSelector
@@ -23,6 +25,9 @@ ASPECT = N_ROWS / N_COLS
 # f64 has about 16 significant digits: below this width, neighboring pixels
 # get the same cx, and image turns into blocks
 MIN_WIDTH = 1e-12
+# colors of the images; set from the command line when the script starts
+CMAP = "magma"
+SMOOTH = False
 
 
 class ZoomViewer:
@@ -155,13 +160,48 @@ def compute_rgba(window, max_iter):
     """Computes the colored image for window = (x_min, x_max, y_min, y_max)."""
     start = time.perf_counter()
     x_min, x_max, y_min, y_max = window
-    counts = mandel_rs.image_counts_fast(
-        N_COLS, N_ROWS, x_min, x_max, y_min, y_max, max_iter
-    )
-    rgba = coloring.to_rgba(counts, max_iter)
+    if SMOOTH:
+        # fractional counts (f64), for colors without bands
+        counts = mandel_rs.image_smooth(
+            N_COLS, N_ROWS, x_min, x_max, y_min, y_max, max_iter
+        )
+    else:
+        counts = mandel_rs.image_counts_fast(
+            N_COLS, N_ROWS, x_min, x_max, y_min, y_max, max_iter
+        )
+    rgba = coloring.to_rgba(counts, max_iter, CMAP)
     return rgba, time.perf_counter() - start
 
 
+def parse_args(argv=None):
+    """Reads the command line; same --cmap and --smooth as draw.py."""
+    parser = argparse.ArgumentParser(
+        description="Show the Mandelbrot set in a window you can zoom into.",
+        # show the default value of each option in --help
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument(
+        "--cmap",
+        default="magma",
+        help="matplotlib colormap name, for example viridis or twilight",
+    )
+    parser.add_argument(
+        "--smooth",
+        action="store_true",
+        help="smooth colors without bands (uses image_smooth)",
+    )
+    args = parser.parse_args(argv)
+    if args.cmap not in matplotlib.colormaps:
+        parser.error(
+            f"unknown colormap {args.cmap!r}: not a matplotlib colormap "
+            "(examples: magma, viridis, twilight)"
+        )
+    return args
+
+
 if __name__ == "__main__":
+    args = parse_args()
+    CMAP = args.cmap
+    SMOOTH = args.smooth
     viewer = ZoomViewer()
     plt.show()
